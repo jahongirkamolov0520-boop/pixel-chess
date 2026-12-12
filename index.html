@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5aa9ec">
+    <title>Osmon Bog'i | Piksel Shaxmat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./chess.js"></script>
+    <script src="./engine-fallback.js"></script>
+    <script src="./script.js" defer></script>
+</head>
+<body data-time="day">
+    <div class="world" aria-hidden="true">
+        <div class="world-bg layer-day"></div>
+        <div class="world-bg layer-dusk"></div>
+        <div class="world-bg layer-night"></div>
+        <div id="stars"></div>
+        <div class="world-tint"></div>
+        <div id="petals"></div>
+        <div id="fireflies"></div>
+    </div>
+
+    <main class="container">
+        <header class="topbar pixel-panel">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"></div>
+                <div>
+                    <h1>OSMON <span>BOG'I</span></h1>
+                    <p>Piksel shaxmat sarguzashti</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <div class="time-switch" role="radiogroup" aria-label="Kun vaqti">
+                    <button type="button" class="time-btn" data-time="day" role="radio" aria-checked="true" title="Kunduz">
+                        <span class="time-icon sun" aria-hidden="true"></span><span>KUN</span>
+                    </button>
+                    <button type="button" class="time-btn" data-time="dusk" role="radio" aria-checked="false" title="Kechqurun">
+                        <span class="time-icon dusk" aria-hidden="true"></span><span>KECH</span>
+                    </button>
+                    <button type="button" class="time-btn" data-time="night" role="radio" aria-checked="false" title="Tun">
+                        <span class="time-icon moon" aria-hidden="true"></span><span>TUN</span>
+                    </button>
+                </div>
+                <button type="button" id="music-toggle" class="pixel-btn" aria-pressed="true"><span>MUSIQA: BOR</span></button>
+                <button type="button" id="sound-toggle" class="pixel-btn" aria-pressed="true"><span>OVOZ: BOR</span></button>
+                <button type="button" id="new-game" class="pixel-btn primary">YANGI O'YIN</button>
+            </div>
+        </header>
+
+        <section class="arena">
+            <div class="game-area">
+                <div class="player-card black-player pixel-panel" id="black-player">
+                    <div class="player-avatar" aria-hidden="true"></div>
+                    <div class="player-details">
+                        <strong>QORALAR</strong>
+                        <div class="strength">
+                            <div class="strength-bar" id="black-strength-bar" role="meter" aria-label="Qoralar kuchi" aria-valuemin="0" aria-valuemax="39" aria-valuenow="39">
+                                <div id="black-strength" style="width:100%"></div>
+                            </div>
+                        </div>
+                        <div class="captured-tray" id="black-captured" aria-label="Qoralar urgan donalar"></div>
+                    </div>
+                    <span class="turn-indicator" id="black-indicator">KUTMOQDA</span>
+                </div>
+
+                <div class="board-frame">
+                    <div class="board-coordinates" aria-hidden="true">
+                        <span>A</span><span>B</span><span>C</span><span>D</span>
+                        <span>E</span><span>F</span><span>G</span><span>H</span>
+                    </div>
+                    <div class="board-middle">
+                        <div class="rank-coordinates" aria-hidden="true">
+                            <span>8</span><span>7</span><span>6</span><span>5</span>
+                            <span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                        <div id="chessboard" role="grid" aria-label="Shaxmat taxtasi"></div>
+                        <div class="rank-coordinates" aria-hidden="true">
+                            <span>8</span><span>7</span><span>6</span><span>5</span>
+                            <span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                    </div>
+                    <div class="board-coordinates" aria-hidden="true">
+                        <span>A</span><span>B</span><span>C</span><span>D</span>
+                        <span>E</span><span>F</span><span>G</span><span>H</span>
+                    </div>
+                    <div id="turn-banner" class="turn-banner pixel-panel" aria-live="assertive"></div>
+                </div>
+
+                <div class="player-card white-player pixel-panel" id="white-player">
+                    <div class="player-avatar" aria-hidden="true"></div>
+                    <div class="player-details">
+                        <strong>OQLAR</strong>
+                        <div class="strength">
+                            <div class="strength-bar" id="white-strength-bar" role="meter" aria-label="Oqlar kuchi" aria-valuemin="0" aria-valuemax="39" aria-valuenow="39">
+                                <div id="white-strength" style="width:100%"></div>
+                            </div>
+                        </div>
+                        <div class="captured-tray" id="white-captured" aria-label="Oqlar urgan donalar"></div>
+                    </div>
+                    <span class="turn-indicator" id="white-indicator">NAVBAT!</span>
+                </div>
+            </div>
+
+            <aside class="hud-panel pixel-panel">
+                <div class="hud-heading">
+                    <span class="hud-icon" aria-hidden="true"></span>
+                    <h2>SAYOHAT DAFTARI</h2>
+                </div>
+
+                <div class="status-panel">
+                    <span class="panel-label">HOLAT</span>
+                    <p id="status" aria-live="polite">Yuklanmoqda...</p>
+                    <span class="panel-label">NAVBATDA</span>
+                    <strong id="active-player">OQLAR</strong>
+                </div>
+
+                <div class="history-panel">
+                    <div class="history-heading">
+                        <span class="panel-label">YURISHLAR</span>
+                        <span class="history-count" id="move-count">00</span>
+                    </div>
+                    <div id="move-history" class="move-history">
+                        <p class="empty-history">Birinchi yurishni kutmoqdamiz...</p>
+                    </div>
+                </div>
+
+                <div class="engine-panel">
+                    <span class="panel-label">DVIGATEL</span>
+                    <div class="engine-status">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span id="engine-name">ULANMOQDA...</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <footer>
+            <span>OSMON BOG'I SHAXMATI — BULUTLAR ORASIDA JANG</span>
+        </footer>
+    </main>
+
+    <div id="fx" aria-hidden="true"></div>
+
+    <div id="alert" class="bubble-alert pixel-panel" role="alert">
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <div>
+            <strong>Bu yo'l mumkin emas!</strong>
+            <small>Boshqa katakni tanlang</small>
+        </div>
+    </div>
+
+    <div id="game-over" class="modal" hidden>
+        <div class="modal-card pixel-panel" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+            <div class="trophy" aria-hidden="true"></div>
+            <h2 id="game-over-title">Shoh-mot!</h2>
+            <p></p>
+            <button type="button" class="pixel-btn primary">YANA O'YNASH</button>
+        </div>
+    </div>
+</body>
+</html>
